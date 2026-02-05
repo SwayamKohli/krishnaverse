@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabaseClient';
+import type { MoodState } from '../utils/emotionMapper'; 
 
-export type MoodState = 'calm' | 'conflict' | 'confusion' | 'clarity' | 'joy' | 'reflection';
 export type FeedbackRating = -1 | 0 | 1;
 
 export interface SessionData {
@@ -9,7 +9,6 @@ export interface SessionData {
   ai_response: string;
   feedback_rating?: FeedbackRating;
 }
-
 export async function createSession(sessionData: SessionData) {
   const { data, error } = await supabase
     .from('sessions')

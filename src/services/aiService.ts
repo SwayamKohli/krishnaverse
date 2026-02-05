@@ -1,4 +1,4 @@
-import { mapEmotionToState } from '../utils/emotionMapper';
+import { mapEmotionToState, type MoodState } from '../utils/emotionMapper';
 
 const TOGETHER_API_URL = import.meta.env.VITE_AI_API_PROVIDER_URL || 'https://api.together.xyz/v1/chat/completions';
 const TOGETHER_API_KEY = import.meta.env.VITE_AI_API_KEY;
@@ -7,7 +7,7 @@ if (!TOGETHER_API_KEY) {
   throw new Error('Missing VITE_AI_API_KEY in environment');
 }
 
-const PROMPT_TEMPLATES: Record<string, string> = {
+const PROMPT_TEMPLATES: Record<MoodState, string> = {
   conflict: `You are a calm, wise guide inspired by timeless philosophy. The user feels inner conflict or stress. Offer a short, poetic reflection (under 30 words) on steadiness, detachment, or inner peace. Do not give advice, mention religion, or claim authority. Use simple, universal language.`,
   confusion: `You are a calm, wise guide inspired by timeless philosophy. The user feels lost or uncertain. Offer a short, poetic reflection (under 30 words) on clarity emerging from stillness, or the value of patience. Do not give advice, mention religion, or claim authority.`,
   calm: `You are a calm, wise guide inspired by timeless philosophy. The user is at peace. Offer a short, poetic reflection (under 30 words) on nurturing this calm, or the beauty of presence. Do not give advice, mention religion, or claim authority.`,
@@ -16,8 +16,11 @@ const PROMPT_TEMPLATES: Record<string, string> = {
   reflection: `You are a calm, wise guide inspired by timeless philosophy. The user is contemplating life. Offer a short, poetic reflection (under 30 words) on self-inquiry, inner light, or the journey within. Do not give advice, mention religion, or claim authority.`
 };
 
-export async function getAIGuidance(userMessage: string): Promise<{ response: string; moodState: string }> {
-  const moodState = mapEmotionToState(userMessage);
+export async function getAIGuidance(userMessage: string): Promise<{ response: string; moodState: MoodState }> {
+  const rawMood = mapEmotionToState(userMessage);
+  // Explicitly assert as MoodState to prevent type widening
+  const moodState = rawMood as MoodState;
+
   const systemPrompt = PROMPT_TEMPLATES[moodState];
 
   const payload = {
@@ -49,12 +52,11 @@ export async function getAIGuidance(userMessage: string): Promise<{ response: st
   const data = await response.json();
   const aiResponse = data.choices[0]?.message?.content?.trim() || "Breathe. The path reveals itself in stillness.";
 
-  // Enforce word limit
   const words = aiResponse.split(' ');
   const finalResponse = words.length > 35 ? words.slice(0, 35).join(' ') + '...' : aiResponse;
 
   return {
     response: finalResponse,
-    moodState
+    moodState // Now guaranteed to be MoodState
   };
 }

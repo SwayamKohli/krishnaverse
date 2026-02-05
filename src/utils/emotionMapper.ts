@@ -1,7 +1,11 @@
-export function mapEmotionToState(input: string): 'calm' | 'conflict' | 'confusion' | 'clarity' | 'joy' | 'reflection' {
+export type MoodState = 'calm' | 'conflict' | 'confusion' | 'clarity' | 'joy' | 'reflection';
+
+const MOOD_STATES = ['calm', 'conflict', 'confusion', 'clarity', 'joy', 'reflection'] as const;
+
+export function mapEmotionToState(input: string): MoodState {
   const text = input.toLowerCase().trim();
 
-  const keywords: Record<string, string[]> = {
+  const keywords: Record<MoodState, string[]> = {
     conflict: ['angry', 'frustrated', 'stressed', 'overwhelmed', 'fight', 'argument', 'tense', 'pressure', 'struggle', 'battle', 'war', 'hate', 'rage', 'annoyed', 'irritated'],
     confusion: ['confused', 'lost', 'unsure', 'don’t know', 'unclear', 'mixed', 'doubt', 'question', 'why', 'what should i do', 'stuck', 'clueless', 'bewildered', 'puzzled'],
     calm: ['peaceful', 'calm', 'relaxed', 'okay', 'fine', 'balanced', 'centered', 'quiet', 'still', 'good', 'alright', 'serene', 'tranquil', 'at ease'],
@@ -10,9 +14,9 @@ export function mapEmotionToState(input: string): 'calm' | 'conflict' | 'confusi
     reflection: ['think', 'ponder', 'wonder', 'contemplate', 'meditate', 'reflect', 'consider', 'meaning', 'life', 'myself', 'past', 'future', 'learn', 'grow']
   };
 
-  for (const [state, words] of Object.entries(keywords)) {
-    if (words.some(word => text.includes(word))) {
-      return state as any;
+  for (const state of MOOD_STATES) {
+    if (keywords[state].some(word => text.includes(word))) {
+      return state;
     }
   }
 
