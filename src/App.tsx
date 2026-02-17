@@ -1,9 +1,16 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Onboarding from "./pages/Onboarding";
+import Session from "./pages/Session";
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <h1 className="text-2xl font-bold text-gray-800">KrishnaVerse Setup Complete</h1>
-    </div>
-  )
+    <Routes>
+      <Route path="/" element={<Onboarding />} />
+      <Route path="/home" element={<Home />} />
+      <Route path="/session" element={<Session />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
