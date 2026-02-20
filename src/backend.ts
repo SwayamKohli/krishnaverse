@@ -3,16 +3,24 @@ dotenv.config();
 import { fetchGuidanceAndSaveSession } from './services/guidanceService';
 
 async function test() {
-  try {
-    console.log('Testing with message: "I feel so overwhelmed with work..."');
-    const result = await fetchGuidanceAndSaveSession("I feel so overwhelmed with work...");
-    console.log('✅ Success!');
-    console.log('AI Response:', result.aiResponse);
-    console.log('Mood State:', result.moodState);
-    console.log('Session ID:', result.sessionId);
-  } catch (error) {
-    console.error('❌ Test failed:', error);
+  const demoMessages = [
+    "I feel overwhelmed with work.",
+    "I don't know what decision to take.",
+    "I feel lonely these days.",
+    "I am scared of failing.",
+    "I want clarity in life."
+  ];
+
+  for (const message of demoMessages) {
+    console.log("\n----------------------------------");
+    console.log("User Input:", message);
+
+    const result = await fetchGuidanceAndSaveSession(message);
+
+    console.log("Full Result:", result); // debug safely
   }
+
+  console.log("\n✅ Demo Completed Successfully!");
 }
 
 test();
