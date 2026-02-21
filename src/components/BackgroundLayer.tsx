@@ -21,7 +21,10 @@ export default function BackgroundLayer({ mood }: { mood: string }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 1 }}
         className="fixed inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: `url(${background})` }}
+        style={{ 
+          backgroundImage: `url(${background})`,
+          backgroundColor: '#0f0f1b' 
+        }}
       />
     </AnimatePresence>
   );

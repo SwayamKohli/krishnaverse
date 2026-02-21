@@ -30,7 +30,7 @@ export default function Session() {
   return (
     <div className="relative min-h-screen overflow-hidden text-white">
       <BackgroundLayer mood={mood} />
-      <BackgroundMusic mood={mood} />
+      {/* <BackgroundMusic mood={mood} /> */}
 
       {/* Centered Response */}
       <div className="absolute inset-0 flex items-center justify-center p-6">
@@ -49,7 +49,7 @@ export default function Session() {
       </div>
 
       {/* Input at Bottom */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4">
+      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 pb-4">
         <MessageInput onSend={handleSend} isLoading={isLoading} />
       </div>
     </div>

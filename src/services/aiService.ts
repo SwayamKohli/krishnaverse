@@ -4,7 +4,7 @@ import { mapEmotionToState, type MoodState } from '../utils/emotionMapper';
  * Load Groq API key safely
  */
 function getEnv() {
-  const apiKey = process.env.VITE_GROQ_API_KEY;
+  const apiKey = import.meta.env.VITE_GROQ_API_KEY;
 
   if (!apiKey) {
     throw new Error('Missing VITE_GROQ_API_KEY in environment');

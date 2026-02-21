@@ -5,7 +5,23 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: {
+          500: '#4F46E5', // Indigo (calm tech)
+        },
+        accent: {
+          500: '#F97316', // Saffron (wisdom, energy)
+        },
+        background: {
+          deep: '#0f0f1b',
+        }
+      },
+      fontFamily: {
+        lora: ['Lora', 'serif'],
+        inter: ['Inter', 'sans-serif'],
+      }
+    },
   },
   plugins: [],
 }

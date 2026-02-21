@@ -4,9 +4,9 @@ const moodMusic: Record<string, string> = {
   calm: "/assets/music/calm.mp3",
   conflict: "/assets/music/conflict.mp3",
   joy: "/assets/music/joy.mp3",
-  confusion: "/assets/music/confusion.mp4",
-  clarity: "/assets/music/clarity.webm",
-  reflection: "/assets/music/reflection.webm",
+  confusion: "/assets/music/confusion.mp3",
+  clarity: "/assets/music/clarity.mp3",
+  reflection: "/assets/music/reflection.mp3",
 };
 
 export default function BackgroundMusic({ mood }: { mood: string }) {
