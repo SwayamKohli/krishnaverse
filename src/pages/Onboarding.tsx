@@ -9,13 +9,13 @@ export default function Onboarding() {
         <h1 className="text-3xl font-semibold">Welcome to KrishnaVerse</h1>
 
         <p>
-          This platform offers reflective guidance inspired by wisdom
-          traditions. It does not provide therapy or religious instruction.
+          This platform offers reflective guidance inspired by wisdom traditions.
+          It does not provide therapy or religious instruction.
         </p>
 
         <button
-          onClick={() => navigate("/home")}
-          className="px-6 py-3 bg-indigo-600 rounded-xl"
+          onClick={() => navigate("/session")}
+          className="px-6 py-3 bg-indigo-600 rounded-xl hover:bg-indigo-700 transition"
         >
           Enter
         </button>
