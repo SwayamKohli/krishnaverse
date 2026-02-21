@@ -4,7 +4,7 @@ export default function KrishnaAvatar() {
       width="48"
       height="48"
       viewBox="0 0 24 24"
-      className="mx-auto mb-4 opacity-90"
+      className="mx-auto mb-4 opacity-90 animate-breathing"
     >
       {/* Peacock Feather - Symbol of Krishna */}
       <path

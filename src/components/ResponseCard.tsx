@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import KrishnaAvatar from "./KrishnaAvatar";
+import TypewriterText from "./TypewriterText";
 
 interface ResponseCardProps {
   response: string;
@@ -8,13 +9,15 @@ interface ResponseCardProps {
 export default function ResponseCard({ response }: ResponseCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="bg-white/10 backdrop-blur-md rounded-2xl p-6 max-w-2xl text-center border border-white/20 shadow-xl wisdom-text"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, ease: "easeOut" }}
+      className="wisdom-text"
     >
       <KrishnaAvatar />
-      <p className="text-xl leading-relaxed text-white">{response}</p>
+      <div className="text-2xl md:text-3xl leading-relaxed text-white mt-2 px-4">
+        <TypewriterText text={response} delay={180} />
+      </div>
     </motion.div>
   );
 }
