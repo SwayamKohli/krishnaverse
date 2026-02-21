@@ -26,6 +26,7 @@ export default function Onboarding() {
   const glowColor  = activeMood?.color ?? '#d4a843';
 
   return (
+    <>
     <div
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{ background: 'radial-gradient(ellipse 120% 100% at 50% 0%, #0d1235 0%, #060918 60%, #060918 100%)' }}
@@ -75,7 +76,7 @@ export default function Onboarding() {
       />
 
       {/* ── Main content ── */}
-      <div className="relative w-full max-w-5xl mx-auto" style={{ zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 32, padding: "64px 24px 48px" }}>
+      <div className="relative w-full max-w-5xl mx-auto" style={{ zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 32, padding: "64px 24px 120px" }}>
 
         {/* Logo mark */}
         <motion.div
@@ -219,6 +220,113 @@ export default function Onboarding() {
           "The wise see action in the midst of inaction, and inaction in the midst of action."
         </motion.p>
       </div>
+
     </div>
+
+      {/* ── CREATORS FOOTER — fixed to bottom, centered, mobile-safe ── */}
+      <motion.footer
+        initial={{ opacity: 0, y: 20 }}
+        animate={ready ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 1.0, delay: 1.8 }}
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 30,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 10,
+          padding: '14px 16px 18px',
+          background: 'linear-gradient(to top, rgba(6,9,24,0.92) 0%, rgba(6,9,24,0.60) 100%)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+        }}
+      >
+        {/* Divider */}
+        <div style={{
+          width: '100%',
+          maxWidth: 400,
+          height: 1,
+          background: 'linear-gradient(90deg, transparent, rgba(212,168,67,0.30), transparent)',
+          marginBottom: 2,
+        }} />
+
+        {/* Label */}
+        <p style={{
+          margin: 0,
+          fontSize: 10,
+          fontFamily: 'Inter, sans-serif',
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          color: 'rgba(255,255,255,0.28)',
+        }}>
+          Crafted with intention by
+        </p>
+
+        {/* Creator pills */}
+        <div style={{
+          display: 'flex',
+          gap: 12,
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          {[
+            { name: 'Swayam Kohli',      url: 'https://www.linkedin.com/in/swayam-kohli' },
+            { name: 'Vishwas Kesarwani', url: 'https://www.linkedin.com/in/vishwaskes/' },
+          ].map((creator) => (
+            <a
+              key={creator.name}
+              href={creator.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '7px 14px',
+                borderRadius: 10,
+                background: 'rgba(255,255,255,0.07)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                textDecoration: 'none',
+                transition: 'all 0.25s ease',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+              onMouseEnter={e => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.background = 'rgba(10,102,194,0.22)';
+                el.style.border = '1px solid rgba(10,102,194,0.55)';
+                el.style.boxShadow = '0 0 18px rgba(10,102,194,0.28)';
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.background = 'rgba(255,255,255,0.07)';
+                el.style.border = '1px solid rgba(255,255,255,0.14)';
+                el.style.boxShadow = 'none';
+              }}
+            >
+              {/* LinkedIn Logo */}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="24" rx="4" fill="#0A66C2"/>
+                <path d="M7.5 9.5H5V19H7.5V9.5Z" fill="white"/>
+                <circle cx="6.25" cy="6.75" r="1.5" fill="white"/>
+                <path d="M19 13.5C19 11.5 17.8 9.25 15.5 9.25C14.2 9.25 13.2 9.9 12.7 10.7V9.5H10.2V19H12.7V14C12.7 12.8 13.4 11.75 14.7 11.75C16 11.75 16.5 12.7 16.5 14V19H19V13.5Z" fill="white"/>
+              </svg>
+              <span style={{
+                fontSize: 13,
+                fontFamily: 'Inter, sans-serif',
+                fontWeight: 500,
+                color: 'rgba(255,255,255,0.80)',
+              }}>
+                {creator.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      </motion.footer>
+    </>
   );
 }
