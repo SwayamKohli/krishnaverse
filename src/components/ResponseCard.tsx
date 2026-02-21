@@ -20,7 +20,7 @@ interface Props {
   onFeedback?: (rating: 1 | -1) => void;
 }
 
-export default function ResponseCard({ response, mood, sessionId, onFeedback }: Props) {
+export default function ResponseCard({ response, mood, onFeedback }: Props) {
   const theme = getTheme(mood);
 
   return (

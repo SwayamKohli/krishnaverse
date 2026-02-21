@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Feather, ArrowRight, Wind, Flame, Sun, Sparkles, Moon, HelpCircle } from 'lucide-react';
 
 const MOODS = [
