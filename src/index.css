@@ -1,28 +1,177 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ✅ Global dark background */
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #0f0f1b !important; /* Prevent white flash */
-  color: white;
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+:root {
+  --krishna-deep:    #060918;
+  --krishna-navy:    #0d1235;
+  --krishna-gold:    #d4a843;
+  --krishna-teal:    #0d9488;
+  --krishna-lotus:   #e879a0;
+  --krishna-peacock: #0891b2;
+
+  --glass-bg:        rgba(255, 255, 255, 0.055);
+  --glass-bg-dark:   rgba(6,   9,  24, 0.55);
+  --glass-border:    rgba(255, 255, 255, 0.11);
+  --glass-gold:      rgba(212, 168, 67, 0.18);
+  --glass-shadow:    0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+
+  --ease-divine:     cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-.wisdom-text {
-  font-family: 'Lora', serif;
-  font-weight: 400;
-  line-height: 1.6;
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--krishna-deep);
+  color: #f0ede8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--krishna-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--krishna-teal), var(--krishna-gold));
+  border-radius: 3px;
+}
+
+/* ─── Typography Utilities ───────────────────────────────────────── */
+.font-cinzel     { font-family: 'Cinzel Decorative', serif; }
+.font-cormorant  { font-family: 'Cormorant Garamond', serif; }
+.wisdom-text     { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.75; letter-spacing: 0.01em; }
+.wisdom-text-lg  { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.8; letter-spacing: 0.015em; }
+
+/* ─── Glass Primitives ───────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-dark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.glass-gold {
+  background: var(--glass-gold);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(212,168,67,0.28);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 40px rgba(212,168,67,0.12), inset 0 1px 0 rgba(212,168,67,0.2);
+}
+
+/* ─── Gradient Text ──────────────────────────────────────────────── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d4a843 0%, #f0d080 40%, #c8922e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, #0d9488 0%, #67e8f9 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-divine {
+  background: linear-gradient(135deg, #e879a0 0%, #d4a843 40%, #0d9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Accents ───────────────────────────────────────────────── */
+.glow-gold  { box-shadow: 0 0 40px rgba(212,168,67,0.30), 0 0 80px rgba(212,168,67,0.12); }
+.glow-teal  { box-shadow: 0 0 40px rgba(13,148,136,0.30), 0 0 80px rgba(13,148,136,0.12); }
+.glow-lotus { box-shadow: 0 0 40px rgba(232,121,160,0.25); }
+
+/* ─── Breathing Animation ────────────────────────────────────────── */
 @keyframes breathing {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50% { transform: scale(1.05); opacity: 1; }
+  0%, 100% { transform: scale(1);    opacity: 0.75; }
+  50%       { transform: scale(1.06); opacity: 1;    }
 }
-.animate-breathing {
-  animation: breathing 8s infinite ease-in-out;
+.animate-breathing { animation: breathing 8s ease-in-out infinite; }
+
+/* ─── Float ──────────────────────────────────────────────────────── */
+@keyframes floatY {
+  0%,100% { transform: translateY(0);    }
+  50%     { transform: translateY(-14px); }
+}
+.animate-float      { animation: floatY 10s ease-in-out infinite; }
+.animate-float-slow { animation: floatY 18s ease-in-out infinite; }
+
+/* ─── Shimmer sweep ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #d4a843 0%, #f0d080 30%, #d4a843 60%, #e8b84b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Fade In Up ─────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+}
+.animate-fade-in-up { animation: fadeInUp 0.9s var(--ease-divine) forwards; }
+
+/* ─── Glow pulse ─────────────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%,100% { opacity: 0.45; transform: scale(1);    }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+.animate-glow-pulse { animation: glowPulse 5s ease-in-out infinite; }
+
+/* ─── Mood Overlay Gradient Masks ────────────────────────────────── */
+/* Ensures AI text is always readable regardless of background brightness */
+.mood-overlay-dark  { background: linear-gradient(to bottom, rgba(6,9,24,0.6) 0%, rgba(6,9,24,0.75) 100%); }
+.mood-overlay-light { background: linear-gradient(to bottom, rgba(6,9,24,0.72) 0%, rgba(6,9,24,0.85) 100%); }
+
+/* ─── Input Glow Focus ───────────────────────────────────────────── */
+.input-divine:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(212,168,67,0.4), 0 0 24px rgba(212,168,67,0.15);
+}
+
+/* ─── Decorative divider ─────────────────────────────────────────── */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.5), transparent);
+}
+
+/* ─── Noise texture overlay ──────────────────────────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
 }

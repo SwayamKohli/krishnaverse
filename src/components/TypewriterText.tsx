@@ -1,29 +1,59 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
-interface TypewriterTextProps {
-  text: string;
-  delay?: number; // ms between words
+interface Props {
+  text:     string;
+  delay?:   number; // ms per word
+  onDone?:  () => void;
 }
 
-export default function TypewriterText({ text, delay = 150 }: TypewriterTextProps) {
-  const [displayedText, setDisplayedText] = useState('');
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const words = text.split(' ');
+export default function TypewriterText({ text, delay = 130, onDone }: Props) {
+  const [displayed, setDisplayed] = useState('');
+  const [done,      setDone]      = useState(false);
+  const indexRef  = useRef(0);
+  const timerRef  = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (currentIndex < words.length) {
-      const timer = setTimeout(() => {
-        setDisplayedText(prev => prev ? `${prev} ${words[currentIndex]}` : words[currentIndex]);
-        setCurrentIndex(prev => prev + 1);
-      }, delay);
-      return () => clearTimeout(timer);
+    // Reset on new text
+    setDisplayed('');
+    setDone(false);
+    indexRef.current = 0;
+    if (timerRef.current) clearTimeout(timerRef.current);
+
+    const words = text.split(' ');
+
+    function step() {
+      if (indexRef.current < words.length) {
+        const word = words[indexRef.current];
+        setDisplayed(prev => (prev ? `${prev} ${word}` : word));
+        indexRef.current++;
+        timerRef.current = setTimeout(step, delay);
+      } else {
+        setDone(true);
+        onDone?.();
+      }
     }
-  }, [currentIndex, delay, words]);
 
-  // If already fully displayed, show all at once (e.g., on re-render)
-  if (currentIndex >= words.length && displayedText !== text) {
-    return <span>{text}</span>;
-  }
+    // Small initial pause before text begins
+    timerRef.current = setTimeout(step, 300);
 
-  return <span>{displayedText}</span>;
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, [text]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <span>
+      {displayed}
+      {!done && (
+        <span
+          className="inline-block w-[2px] h-[1.1em] bg-current align-middle ml-[3px] rounded-sm"
+          style={{ animation: 'cursorBlink 0.85s step-end infinite' }}
+        />
+      )}
+      <style>{`
+        @keyframes cursorBlink {
+          0%,100% { opacity: 1; }
+          50%     { opacity: 0; }
+        }
+      `}</style>
+    </span>
+  );
 }
