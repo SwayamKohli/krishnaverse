@@ -1,16 +1,25 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 
 const moodBackgrounds: Record<string, string> = {
   calm: "/assets/backgrounds/calm.jpg",
   conflict: "/assets/backgrounds/conflict.jpg",
-  clarity: "/assets/backgrounds/clarity.avif",
+  clarity: "/assets/backgrounds/clarity.jpg",
   joy: "/assets/backgrounds/joy.jpg",
   confusion: "/assets/backgrounds/confusion.png",
   reflection: "/assets/backgrounds/reflection.jpg",
 };
 
 export default function BackgroundLayer({ mood }: { mood: string }) {
-  const background = moodBackgrounds[mood] || moodBackgrounds["calm"];
+  const [background, setBackground] = useState(moodBackgrounds["reflection"]);
+
+  useEffect(() => {
+    const selected = moodBackgrounds[mood] || moodBackgrounds["reflection"];
+    const img = new Image();
+    img.src = selected;
+    img.onload = () => setBackground(selected);
+    img.onerror = () => setBackground(moodBackgrounds["reflection"]);
+  }, [mood]);
 
   return (
     <AnimatePresence mode="wait">
@@ -20,10 +29,14 @@ export default function BackgroundLayer({ mood }: { mood: string }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1 }}
-        className="fixed inset-0 -z-10 bg-cover bg-center"
+        // ✅ Critical: Full viewport, top z-index under content
+        className="fixed inset-0 w-screen h-screen -z-10"
         style={{ 
           backgroundImage: `url(${background})`,
-          backgroundColor: '#0f0f1b' 
+          backgroundColor: '#0f0f1b',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
         }}
       />
     </AnimatePresence>
