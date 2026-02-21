@@ -6,7 +6,7 @@ A culturally inspired AI companion that offers wisdom-based emotional reflection
 - Frontend: React + TypeScript + Vite + Tailwind CSS
 - Backend: Supabase (database & auth)
 - AI: Lightweight LLM via API (prompt-engineered)
-- Hosting: Cloudflare Pages
+- Hosting: Netlify
 
 ## Setup
 1. `npm install`
