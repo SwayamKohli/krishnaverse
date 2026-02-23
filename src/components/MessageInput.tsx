@@ -78,13 +78,14 @@ export default function MessageInput({ onSend, isLoading = false, mood = 'reflec
           placeholder="Share what weighs upon your heart…"
           disabled={isLoading}
           rows={1}
-          className="flex-1 bg-transparent resize-none outline-none text-base leading-relaxed font-inter"
+          className="flex-1 bg-transparent resize-none outline-none leading-relaxed font-inter"
           style={{
             minHeight: 28,
             maxHeight: 140,
             color: '#f5f0e8',
             caretColor: theme.accent,
             WebkitTextFillColor: '#f5f0e8',
+            fontSize: 'clamp(0.9rem, 1.15vw, 1.05rem)',
           }}
         />
         <style>{`

@@ -76,7 +76,7 @@ export default function Onboarding() {
       />
 
       {/* ── Main content ── */}
-      <div className="relative w-full max-w-5xl mx-auto" style={{ zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 32, padding: "64px 24px 120px" }}>
+      <div className="relative w-full mx-auto" style={{ maxWidth: "min(1100px, 95vw)", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 32, padding: "64px 24px 120px" }}>
 
         {/* Logo mark */}
         <motion.div
@@ -103,8 +103,8 @@ export default function Onboarding() {
           {/* Title */}
           <div className="text-center space-y-2">
             <motion.h1
-              className="font-cinzel text-4xl lg:text-6xl tracking-widest"
-              style={{ color: '#f0ede8' }}
+              className="font-cinzel tracking-widest"
+              style={{ color: '#f0ede8', fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
             >
               Krishna<span className="shimmer-text">Verse</span>
             </motion.h1>
@@ -120,13 +120,13 @@ export default function Onboarding() {
           initial={{ opacity: 0, y: 20 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, delay: 0.3 }}
-          className="text-center max-w-xl space-y-4"
+          className="text-center space-y-4" style={{ maxWidth: "min(680px, 90vw)" }}
         >
-          <p className="font-cormorant text-2xl lg:text-3xl text-white/80 leading-relaxed italic">
+          <p className="font-cormorant text-white/80 leading-relaxed italic" style={{ fontSize: "clamp(1.35rem, 2.2vw, 2rem)" }}>
             An emotion-aware sanctuary for reflective well-being,<br />
             <span style={{ color: glowColor }}>inspired by timeless wisdom.</span>
           </p>
-          <p className="font-inter text-sm text-white/40 tracking-wide max-w-sm mx-auto leading-relaxed">
+          <p className="font-inter text-white/40 tracking-wide max-w-sm mx-auto leading-relaxed" style={{ fontSize: "clamp(0.85rem, 1.2vw, 1rem)" }}>
             Share your state of mind. Receive guidance rooted in the philosophy of the Bhagavad Gita.
           </p>
         </motion.div>
@@ -274,8 +274,8 @@ export default function Onboarding() {
           alignItems: 'center',
         }}>
           {[
-            { name: 'Swayam Kohli',      url: 'https://www.linkedin.com/in/swayam-kohli' },
-            { name: 'Vishwas Kesarwani', url: 'https://www.linkedin.com/in/vishwaskes/' },
+            { name: 'Swayam Kohli',      url: 'https://www.linkedin.com/in/swayamkohli' },
+            { name: 'Vishwas Kesarwani', url: 'https://www.linkedin.com/in/vishwaskesarwani' },
           ].map((creator) => (
             <a
               key={creator.name}

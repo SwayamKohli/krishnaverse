@@ -156,7 +156,7 @@ export default function Session() {
           }}>
             <span style={{ color: theme.accent, fontSize: 12 }}>✦</span>
           </div>
-          <span className="font-cinzel" style={{ fontSize: 14, letterSpacing: '0.15em', color: 'rgba(255,255,255,0.70)' }}>
+          <span className="font-cinzel" style={{ fontSize: 'clamp(0.78rem, 1vw, 0.95rem)', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.70)' }}>
             KrishnaVerse
           </span>
         </div>
@@ -200,7 +200,7 @@ export default function Session() {
         paddingTop: 72, position: 'relative', zIndex: 10,
       }}>
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px' }}>
-          <div style={{ width: '100%', maxWidth: 960 }}>
+          <div style={{ width: '100%', maxWidth: 'min(1100px, 95vw)' }}>
             <AnimatePresence mode="wait">
 
               {/* IDLE */}
@@ -214,27 +214,27 @@ export default function Session() {
                   style={{ display: 'flex', alignItems: 'center', gap: 64, flexWrap: 'wrap', justifyContent: 'center' }}
                 >
                   {/* Left panel */}
-                  <div style={{ flex: 1, minWidth: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, textAlign: 'center' }}>
+                  <div style={{ flex: 1, minWidth: 'clamp(260px, 35vw, 400px)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, textAlign: 'center' }}>
                     <KrishnaAvatar mood={mood} size="lg" />
                     <div>
-                      <h1 className="font-cinzel text-gradient-gold" style={{ fontSize: 28, letterSpacing: '0.1em', marginBottom: 12 }}>
+                      <h1 className="font-cinzel text-gradient-gold" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.4rem)', letterSpacing: '0.1em', marginBottom: 12 }}>
                         Sacred Guidance
                       </h1>
-                      <p className="font-cormorant" style={{ fontSize: 22, color: 'rgba(255,255,255,0.75)', lineHeight: 1.7 }}>
+                      <p className="font-cormorant" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.65rem)', color: 'rgba(255,255,255,0.75)', lineHeight: 1.7 }}>
                         Share what weighs upon your heart.<br />
                         <em>Wisdom will meet you here.</em>
                       </p>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <div className="animate-glow-pulse" style={{ width: 8, height: 8, borderRadius: '50%', background: theme.accent }} />
-                      <span className="font-inter" style={{ fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: theme.accent }}>
+                      <span className="font-inter" style={{ fontSize: 'clamp(0.65rem, 0.9vw, 0.8rem)', letterSpacing: '0.15em', textTransform: 'uppercase', color: theme.accent }}>
                         {theme.label} state
                       </span>
                     </div>
                   </div>
 
                   {/* Verse card */}
-                  <div style={{ flex: 1, minWidth: 300, maxWidth: 480 }}>
+                  <div style={{ flex: 1, minWidth: 300, maxWidth: 'clamp(360px, 42vw, 560px)' }}>
                     <div style={{
                       borderRadius: 24, padding: 32, position: 'relative', overflow: 'hidden',
                       background: 'rgba(6,9,24,0.68)',
@@ -245,10 +245,10 @@ export default function Session() {
                     }}>
                       <div style={{ position: 'absolute', top: 0, left: 32, right: 32, height: 1, background: `linear-gradient(90deg, transparent, ${theme.accent}70, transparent)` }} />
                       <Quote size={22} style={{ color: theme.accent, opacity: 0.4, marginBottom: 16 }} />
-                      <p className="font-cormorant" style={{ fontSize: 19, color: 'rgba(255,255,255,0.82)', lineHeight: 1.75, fontStyle: 'italic', marginBottom: 20 }}>
+                      <p className="font-cormorant" style={{ fontSize: 'clamp(1.1rem, 1.8vw, 1.45rem)', color: 'rgba(255,255,255,0.82)', lineHeight: 1.75, fontStyle: 'italic', marginBottom: 20 }}>
                         "{verse}"
                       </p>
-                      <p className="font-inter" style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                      <p className="font-inter" style={{ fontSize: 'clamp(0.65rem, 0.9vw, 0.78rem)', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                         Bhagavad Gita
                       </p>
                       <div style={{ position: 'absolute', bottom: 0, left: 32, right: 32, height: 1, background: `linear-gradient(90deg, transparent, ${theme.accent}40, transparent)` }} />

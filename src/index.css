@@ -34,6 +34,7 @@ html, body {
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
   background-color: var(--krishna-deep);
   color: #f0ede8;
   -webkit-font-smoothing: antialiased;
@@ -52,7 +53,7 @@ body {
 .font-cinzel     { font-family: 'Cinzel Decorative', serif; }
 .font-cormorant  { font-family: 'Cormorant Garamond', serif; }
 .wisdom-text     { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.75; letter-spacing: 0.01em; }
-.wisdom-text-lg  { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.8; letter-spacing: 0.015em; }
+.wisdom-text-lg  { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 2.4vw, 2.2rem); line-height: 1.8; letter-spacing: 0.015em; }
 
 /* ─── Glass Primitives ───────────────────────────────────────────── */
 .glass {
