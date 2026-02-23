@@ -10,12 +10,10 @@ KrishnaVerse blends culturally resonant aesthetics with lightweight AI to create
 
 ## Team Contributions
 
-| Contributor       | Role & Key Contributions                                                                 | GitHub Profile             |
-|-------------------|------------------------------------------------------------------------------------------|----------------------------|
-| Swayam Kohli      | AI logic, backend services, emotion classification, Groq integration, Supabase data flow, ethical prompt engineering, and core system architecture | https://github.com/swayamkohli |
-| Vishwas           | Frontend implementation, visual design, responsive UI, asset integration, mood-to-visual mapping, and user experience flow | https://github.com/VishwasKes |
-
-> *Note: UI/UX enhancements including glassmorphism, mood-reactive typography, particle systems, typewriter animation, breathing avatar, and adaptive layouts were led by Swayam during later development phases.*
+| Contributor  | Role & Key Contributions | GitHub Profile |
+|--------------|--------------------------|----------------|
+| Swayam Kohli | AI logic, backend services, emotion classification, Groq integration, Supabase data flow, Row-Level Security, ethical prompt engineering, core system architecture, and UI/UX enhancements including glassmorphism, mood-reactive typography, particle systems, typewriter animation, breathing avatar, and adaptive layouts | https://github.com/swayamkohli |
+| Vishwas | Frontend architecture (React + TypeScript + Vite), routing setup, visual asset sourcing and integration, mood-to-visual theme mapping, background transition engine with Framer Motion, Krishna avatar UI, chat display, mood input components, feedback mechanism, and full mobile responsiveness | https://github.com/VishwasKes |
 
 ## Tech Stack
 
